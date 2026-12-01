@@ -1,0 +1,33 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1426;color:#e8ecf5;font-family:system-ui,sans-serif;line-height:2;padding:12px}
+.c{background:#161f35;border:1px solid #232c47;border-radius:24px;padding:20px;margin:12px 0}
+h2{color:#2f6bff;margin:0}.en{color:#8a93ab;margin:0 0 8px}
+.ex{background:#1b2f3b;border-right:5px solid #3ddc84;border-radius:16px;padding:14px;margin:14px 0}.ex b{color:#3ddc84}
+.xt{color:#f5b800;font-weight:bold;border-top:2px dashed #2a3552;margin-top:16px;padding-top:12px}
+.q{background:#0e1428;border:1px solid #232c47;border-radius:16px;padding:10px 14px;margin:8px 0}
+.t b{color:#7fb0ff}.i{cursor:pointer;padding:12px 0;border-bottom:1px solid #232c47;display:flex;justify-content:space-between}
+input{width:100%;background:#0e1428;color:#fff;border:1px solid #232c47;border-radius:14px;padding:12px;font-size:16px}
+button{background:#2f6bff;color:#fff;border:0;border-radius:12px;padding:10px 16px;font-size:15px}
+h3{color:#f5b800;margin:18px 0 4px}.ok{color:#3ddc84}
+</style><title>eco</title></head><body>
+<input id="s" placeholder="ابحث في الكتاب…"><div id="a"></div>
+<script src="data.js"></script><script>
+const $=id=>document.getElementById(id),A=$("a");
+let D={};try{D=JSON.parse(localStorage.d||"{}")}catch(e){}
+const save=()=>{try{localStorage.d=JSON.stringify(D)}catch(e){}};
+const all=BOOK.flatMap((v,i)=>v.l.map((x,j)=>({...x,k:i+"-"+j})));
+function home(){let h="";BOOK.forEach((v,i)=>{h+=`<div class=c><h2>${v.n}</h2>`+v.l.map((x,j)=>`<div class=i onclick="show('${i}-${j}')"><span>${x.t}</span><span class=ok>${D[i+"-"+j]?"✓":""}</span></div>`).join("")+"</div>"});
+let n=all.length,d=Object.keys(D).length;A.innerHTML=`<div class=c>تقدمك: ${d} / ${n} درس</div>`+h}
+function show(k){const x=all.find(y=>y.k==k);
+A.innerHTML=`<button onclick="home()">رجوع</button><div class=c><h2>${x.t}</h2><p class=en>${x.en}</p><p>${x.b}</p><h3>المصطلحات</h3>`+
+x.T.map(t=>`<div class=t><b>${t[0]}:</b> ${t[1]}</div>`).join("")+
+`<div class=ex><b>مثال</b><br>${x.ex}</div><div class=xt>تمارين · Exercises</div>`+
+x.q.map((q,i)=>`<div class=q>◂ ${i+1}) ${q}</div>`).join("")+
+`<p><button onclick="D['${k}']=1;save();home()">أنهيت الدرس ✓</button></p></div>`;scrollTo(0,0)}
+$("s").oninput=e=>{const v=e.target.value.trim();if(!v)return home();
+const r=all.filter(x=>(x.t+x.b+x.T.flat().join()).includes(v));
+A.innerHTML=r.length?`<div class=c>`+r.map(x=>`<div class=i onclick="show('${x.k}')">${x.t}</div>`).join("")+"</div>":"<div class=c>لا نتائج</div>"};
+home();
+</script></body></html>
